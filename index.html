@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rayen & Tasnim — عالم الحب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&family=Dancing+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating hearts -->
+    <div id="hearts"></div>
+
+    <!-- Global audio -->
+    <audio id="bgAudio" preload="auto" loop></audio>
+
+    <!-- Music Popup -->
+    <div id="musicPopup" class="modal-overlay">
+        <div class="modal card center">
+            <h2>نحبك 💖</h2>
+            <p class="muted">توّ بش نسمعك غناية — اختار وحدة و انزل play</p>
+            <div class="songs">
+                <div class="song" data-src="music/tass.mp3">
+                    <div><strong>غناية 1</strong></div>
+                    <div class="small muted">Ghlia - koul l3alam b koum ( ena nhebhha 5atarnii nhebek )</div>
+                    <button class="playSong">▶ Play</button>
+                </div>
+                <div class="song" data-src="music/tass2.mp3">
+                    <div><strong>غناية 2</strong></div>
+                    <div class="small muted">Sherine - Sabry Aalil</div>
+                    <button class="playSong">▶ Play</button>
+                </div>
+                <div class="song" data-src="music/tass3.mp3">
+                    <div><strong>غناية 3</strong></div>
+                    <div class="small muted">Ya Rab</div>
+                    <button class="playSong">▶ Play</button>
+                </div>
+            </div>
+            <div style="margin-top:12px">
+                <button id="skipMusic" class="ghost">ما نحبش توا</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Love Reminder Popup -->
+    <div id="reminderPopup" class="modal-overlay">
+        <div class="modal card center reminder-card">
+            <h3> تذكير حلو و مزيان كيفك💖</h3>
+            <p class="reminder-message">نحبك برشا يا تسنيم ❤️</p>
+            <p class="reminder-subtitle">Je t'aime plus que tout mon amour 💕</p>
+            <p class="reminder-info">هذا التذكير يظهر كل 35 ثانية بش نذكرك قداش نحبك ❤️</p>
+            <button class="reminder-btn" id="disable-reminder">وقف التذكير لمدة 5 دقائق</button>
+            <span class="close-reminder" id="close-reminder">✕</span>
+        </div>
+    </div>
+
+    <!-- Hint Popup -->
+    <div id="hintPopup" class="modal-overlay">
+        <div class="modal card center hint-card">
+            <h3>💭 فكر شويا...</h3>
+            <div class="hint-content">
+                <p class="hint-message">الكود هو كلمة ديما نقولوها لبعضنا 💕</p>
+                <p class="hint-subtitle">ما هياش "نحبك".. زيد فكر شويا 🌸</p>
+                <p class="hint-subtitle"> 9dimaa barcha kelmet nhebek fakarrrr</p>
+                <div class="hint-animation">💖✨💕✨💖</div>
+                <p class="hint-tip">kelmaa mawjoudaa fel msngr - NB : Lzmk t3awed tektebhha nafshha </p>
+            </div>
+            <button class="hint-close" id="closeHint">عرفت 💡</button>
+        </div>
+    </div>
+
+    <!-- Story Events Popups -->
+    <div id="firstMeetingPopup" class="modal-overlay story-popup">
+        <div class="modal card center">
+            <button class="close-story" data-popup="firstMeetingPopup">×</button>
+            <h3 class="cursive">أول لقاء 💫</h3>
+            <div class="story-image">
+                <img src="images/tass1.jpg" alt="أول لقاء" onerror="this.src='https://via.placeholder.com/300x200/ff6b93/ffffff?text=First+Meeting'">
+            </div>
+            <div class="story-content">
+                <p class="story-date">09 Avril 2024</p>
+                <p class="story-text">النهار اللي تبدل فيه كل شيء  ... 💕</p>
+                <p class="story-memory">ما يتنساش جملا اكل النهار هذاكا .. العينين متاعك و الضحكة متاعك خلاتني نغرق في الحب يا الحب 💖</p>
+                <div class="story-quote">"بداية حلم جديد و حب جديد لا نهاية له"</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="firstMessagePopup" class="modal-overlay story-popup">
+        <div class="modal card center">
+            <button class="close-story" data-popup="firstMessagePopup">×</button>
+            <h3 class="cursive">أول رسالة 💌</h3>
+            <div class="story-image">
+                <img src="images/tass7.jpeg" alt="أول رسالة" onerror="this.src='https://via.placeholder.com/300x200/ff8fab/ffffff?text=First+Message'">
+            </div>
+            <div class="story-content">
+                <p class="story-date">18 Février 2024 </p>
+                <p class="story-text">اول كلمة بدات عادية .. و تو بالنسبة ليا هي الدنيا الكل 💕</p>
+                <p class="story-memory">كانت مجرد "مرحبا" لكنها كانت بداية قصة حب عمرها ما تخلص 🌸</p>
+                <div class="story-quote">"من كلمة عسلامة ريان بدأت أكبر قصة حب"</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="firstDatePopup" class="modal-overlay story-popup">
+        <div class="modal card center">
+            <button class="close-story" data-popup="firstDatePopup">×</button>
+            <h3 class="cursive"> First Date 🌹</h3>
+            <div class="story-image">
+                <img src="images/tass8.jpg" alt="أول خروج" onerror="this.src='https://via.placeholder.com/300x200/ffc2d1/333333?text=First+Date'">
+            </div>
+            <div class="story-content">
+                <p class="story-date">13 Novembre 2024</p>
+                <p class="story-text"> Nrmlment hedhaa awel nhar 5hrejt fih m3aa habibtyy ❄️💕</p>
+                <p class="story-memory">A7laa nhar fi hyetii .. t3adaa fis3 kel 7alwaaa 🍬</p>
+                <div class="story-quote">"Nhebeeek barchaaaa"</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="firstYearPopup" class="modal-overlay story-popup">
+        <div class="modal card center">
+            <button class="close-story" data-popup="firstYearPopup">×</button>
+            <h3 class="cursive">أول سنة 🎉</h3>
+            <div class="story-image">
+                <img src="images/tass9.jpg" alt="أول سنة" onerror="this.src='https://via.placeholder.com/300x200/ff477e/ffffff?text=First+Year'">
+            </div>
+            <div class="story-content">
+                <p class="story-date">05 Novembre 2025</p>
+                <p class="story-text">365 يوم من الحب والسعادة... سنة كاملة من الذكريات الجميلة 💫</p>
+                <p class="story-memory">كل يوم معاك كان أجمل من اللي فات، وكل ذكرى تزيدنا حب وتمسك 🌺</p>
+                <div class="story-quote">"Habit n3abar 3al 3am mte3naa b taswiret 5hotbetnaa"</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Access Denied Popup -->
+    <div id="accessDeniedPopup" class="modal-overlay">
+        <div class="modal card center access-denied">
+            <h3>🔒 لازم تدخل الكود أولاً!</h3>
+            <p class="muted">Ma tnajamch tchof hata chay ella matekteb l code !! </p>
+            <div class="access-heart">💖</div>
+            <p class="access-message"> emchii lel page d'accueille w ekteb l mot passe samsoumeet 9alby 💕</p>
+            <button class="primary-btn" id="goToEntry">امشي للمدخل 🔐</button>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div class="app">
+        <!-- Mobile Header -->
+        <div class="mobile-header">
+            <div class="mobile-logo">
+                <div class="heartIcon">❤</div>
+                <span>Rayen & Tasnim</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="heartIcon">❤</div>
+                <div>
+                    <div class="title">Rayen & Tasnim</div>
+                    <div class="small muted">سنة من الحب — 05.11.2024</div>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <button data-show="entry" class="nav-btn">🔐 المدخل</button>
+                <button data-show="counter" class="nav-btn">⏳ الوقت</button>
+                <button data-show="home" class="nav-btn">🏠 الصفحة</button>
+                <button data-show="gallery" class="nav-btn">📸 تصاورنا</button>
+                <button data-show="story" class="nav-btn">📖 حكايتنا</button>
+                <button data-show="quotes" class="nav-btn">💌 حاجات مزيانة كيفك</button>
+                <button data-show="letter" class="nav-btn">✉️ ميساج</button>
+                <button id="musicBtn" class="nav-btn">🎵 الغناء</button>
+            </nav>
+
+            <div class="sidebarFooter muted small">صنعت بحب من ريان الورغمي الى خطيبتوا تسنيم الخياري</div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- ENTRY Screen -->
+            <section id="entry" class="screen active">
+                <div class="card center entry-card">
+                    <h1 class="cursive">Bienvenue dans notre monde d'amour… ❤️</h1>
+                    <p class="muted">Écris le mot secret de notre amour… ❤️</p>
+
+                    <div class="input-group">
+                        <input id="pass" type="text" placeholder="Emmm .. za3maa chnw !! " autocomplete="off">
+                        <button id="enterBtn" class="primary-btn"> Mot Secret 💖</button>
+                    </div>
+                    
+                    <div class="secret-btns">
+                        <button id="secret-btn" class="secret-btn"> قربلي شويا ...  </button>
+                        <button id="openMusicPopup" class="ghost">خيّر الغناية</button>
+                    </div>
+
+                    <div id="entryError" class="error" style="display:none">
+                        Désolage habibii l kelmaa 8haltaa - 3awed maraa o5hraa♥
+                    </div>
+                </div>
+            </section>
+
+            <!-- COUNTER Screen -->
+            <section id="counter" class="screen">
+                <div class="card center counter-card">
+                    <h2 class="cursive">⏳ Depuis ce jour magique</h2>
+                    <p class="muted">Depuis 05 novembre 2024 — notre amour grandit sans fin...</p>
+
+                    <div class="counter-poem">
+                        <div class="poem-line">"Chaque seconde qui passe"</div>
+                        <div class="poem-line">Est un battement de cœur pour toi</div>
+                        <div class="poem-line">Chaque minute est un souvenir</div>
+                        <div class="poem-line">Chaque heure est un rêve partagé"</div>
+                    </div>
+
+                    <div id="timeBox" class="timeBox">
+                        <div class="time-unit">
+                            <span id="years">0</span>
+                            <small>سنوات</small>
+                        </div>
+                        <div class="time-unit">
+                            <span id="months">0</span>
+                            <small>أشهر</small>
+                        </div>
+                        <div class="time-unit">
+                            <span id="days">0</span>
+                            <small>أيام</small>
+                        </div>
+                        <div class="time-unit">
+                            <span id="hours">0</span>
+                            <small>ساعات</small>
+                        </div>
+                        <div class="time-unit">
+                            <span id="minutes">0</span>
+                            <small>دقائق</small>
+                        </div>
+                        <div class="time-unit">
+                            <span id="seconds">0</span>
+                            <small>ثواني</small>
+                        </div>
+                    </div>
+
+                    <div class="romantic-message">
+                        <p>💖 Ce temps est le symbole de notre amour éternel ❤️</p>
+                        <p>💕 هذا الوقت هو رمز لحبنا الأبدي</p>
+                    </div>
+
+                    <div class="action-btns">
+                        <button id="enterUniverse" class="primary-btn">Entrer dans notre univers 🌸</button>
+                        <button id="back-to-password" class="ghost">Retour au Mot Secret 🔙</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HOME Screen -->
+            <section id="home" class="screen">
+                <div class="hero card">
+                    <h1 class="cursive">L'univers de Rayen & Tasnim ❤️</h1>
+                    <p class="muted"> Marhbee bikom fi 3alam rayen w tassnym , 3alam l houub , l 3alam elly besh nosof fihh houbi l tasnim </p>
+                    <div class="ctaRow">
+                        <button data-show="gallery" class="cta-btn">📸 معرض صورنا</button>
+                        <button data-show="story" class="cta-btn">📖 قصة حبنا</button>
+                        <button id="surpriseBtn" class="cta-btn surprise">💖 Clique ici mon amour</button>
+                    </div>
+                </div>
+
+                <div class="grid-container">
+                    <div class="card feature-card">
+                        <h3>🌹 Notre histoire — حكايتنا</h3>
+                        <p class="muted">Tout a commencé un 05 novembre 2024 ... zouz yheboo b3dhhom w r9aaw b3adhhom .. rabyy hathom fi tri9 b3addhom besh y3ichoo mab3dhoom w yhezoo b3adhoom 
+                            , wehed yti7 yar9aa 
+                            le5hoor fi dhahroo , dimaa besh nkounleek l sanad yal hobb w besh nkouun m3aak w lik w lik entyyy akaaahaw 
+                            , 3ndii barchaa hajet
+                            nheb nektebhomm ama mesh lenaa , atw tar9ahom fel msgtt yall hobb .... ama hedhy hiyaa hkayetnaa maktouub bin zouz 3beed
+                            haboo b3adhhom b sedd9 ( sed9aan ech t9ol sousou 3amet tasnym ) sed9aan haboo b3adhhom w r9aww b3adhhom .. 💖 rabyy yfadhleek w y5haliik liyyaa 💖</p>
+                        <p class="muted small">'' نحبك برشا تسنيم '' — Rayen Ouerghemmi</p>
+                    </div>
+
+                    <div class="card feature-card">
+                        <h3>🎵 Ghalia - koul l3alam</h3>
+                        <p class="muted">الغناية اختيارك تبقى تعمّل حتى كي تتبدّل الصفحات.</p>
+                        <div class="musicControls">
+                            <button id="playPause" class="music-btn">▶ Play / Pause</button>
+                            <div id="currentSong" class="small muted">ما فما حتى غناية</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>💞 Citations & messages</h3>
+                    <div id="quoteBox" class="quoteBox">تحميل اقتباس...</div>
+                    <div style="margin-top:8px">
+                        <button id="newQuote" class="ghost">🔄 اقتباس جديد</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📷 معرض سريع</h3>
+                    <div id="miniGallery" class="miniGallery">
+                        <!-- سيتم إضافة الصور ديناميكيًا -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- GALLERY Screen -->
+            <section id="gallery" class="screen">
+                <div class="card">
+                    <h2 class="cursive">📸 Galerie de nos souvenirs</h2>
+                    <div id="gridGallery" class="galleryGrid">
+                        <!-- سيتم إضافة الصور ديناميكيًا -->
+                    </div>
+                    <div class="muted small">اضغطي على الصورة لتكبيرها</div>
+                </div>
+            </section>
+
+            <!-- STORY Screen -->
+            <section id="story" class="screen">
+                <div class="card">
+                    <h2 class="cursive">📖 Notre histoire — حكايتنا</h2>
+                    <div class="love-story">
+                        <p>Tout a commencé un 05 novembre 2024... deux âmes, deux cœurs, un destin. Depuis ce jour, chaque sourire de toi illumine ma vie .</p>
+                        <p>نحبك برشا يا روح الروح ❤️</p>
+                        <p>lhasiloo lehkeyaa w mafihaa zouz yheboo b3adhhom w saroo barchaa machekeel yekhyy 3abrouch 3an hobhomm .. ye5hyy
+                            ba3ed periode rabyy 7athom fi tri9 b3adhomm .. w tw homaa 5hatbin b3adhoom w y5hamoo bech y3arsoo 
+                            ... 💖 rabyy yfadhleek w y5haliik liyyaa 💖</p>
+                    </div>
+                    
+                    <ol class="timeline">
+                        <li><button class="story-event" data-popup="firstMeetingPopup"><strong>09.04.2024</strong> — أول لقاء، بداية حلم.</button></li>
+                        <li><button class="story-event" data-popup="firstMessagePopup"><strong>الأول رسالة</strong> — أول كلمة بدلتلي الدنيا.</button></li>
+                        <li><button class="story-event" data-popup="firstDatePopup"><strong>أوّل خروج</strong> — أحلى نهار</button></li>
+                        <li><button class="story-event" data-popup="firstYearPopup"><strong>أول سنة</strong> — 365 يوم من الحب والسعادة.</button></li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- QUOTES Screen -->
+            <section id="quotes" class="screen">
+                <div class="card">
+                    <h2 class="cursive">💌 حاجات مزيانة كيفك</h2>
+                    <div id="quotesList" class="quotesList">
+                        <div class="love-story"> 
+
+                            <p> " Je t'aime non seulement pour ce que tu es, mais pour ce que je suis quand je suis avec toi " </p>
+                            <p>" Chaque seconde avec toi est une éternité d'amour "</p>
+                            <p>    "نحبك برشا، و الحياة معاك تصبح حلوة." </p>
+                            <p>" Avec toi, même le silence devient une chanson "</p>
+                            <p>    " أنتِ الوطن و أنا المسافر اللي يرجع ليك."</p>
+                            <p>    "حبك هو أجمل شيء في حياتي 🌹",</p>
+                            <p>    "معاك كل شيء يصير أجمل ❤️",</p>
+                            <p>    " Tu es le rêve que je ne veux jamais voir se terminer " </p>
+                            <p>    " Mon amour pour toi est un voyage qui commence à jamais et n'a pas de fin "</p>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LETTER Screen -->
+            <section id="letter" class="screen">
+                <div class="card">
+                    <h2 class="cursive">✉️ Lettre d'amour</h2>
+                    <div class="love-letter">
+                        <p class="cursive big">Ma chère Tasnim, يا حبيبتي تسنيم</p>
+                       <p> Depuis que t’es entrée dans ma vie, tout est devenu plus doux, plus vrai, plus vivant.
+Tes yeux, ton rire, ton âme… tout en toi m’a fait comprendre ce que veut dire aimer vraiment. </p>
+
+<p> 
+تسنيم، من نهار عرفتك و أنا نحس روحي نعيش حاجة ما صارتليش قبل، حاجة خارجة من القلب 
+نظرتك وحدها تكفّي باش تنسّيني الدنيا الكل، و ضحكتك دواء لكل وجيعة ❤️
+</p>
+
+<p>
+Chaque matin, je me réveille avec ton nom dans ma tête,
+et chaque nuit, je dors avec ton sourire dans mes rêves.
+</p>
+
+<p>
+يا تسنيم، إنتِ راحتي، إنتِ الهدوء متاع قلبي،
+كي نسمع صوتك نرتاح
+</p>
+
+<p>
+Quand je te regarde, le monde s’arrête un instant,
+et je me dis : Wallah, c’est elle, ma destinée.
+</p>
+
+<p>
+الوقت يمشي، و الأيام تفوت، أما حبّي ليك ما يتبدّلش
+كل ثانية معاك تخلّي في قلبي أثر ما يتفسخش
+</p>
+
+<p>
+Je te promets, ma belle,
+même si le monde change, moi je resterai là — ton Rayen, ton amour, ton fou de toi. 💍
+</p>
+
+<p>
+نحبك تسنيم،
+نحبك حبّ ما يتقاس،
+نحبك كيما الروح تحبّ الجسد،
+و كيما الورد يحبّ المطر … ❤️
+</p>
+
+<p> 
+كلمة '' نحبك '' بكل لغات العالم : 🌏 
+</p>
+
+<p>
+💞 العربية: أحبك
+</p>
+
+<p> 
+💞 الفرنسية: Je t’aime 
+
+<p> 
+💞 الإنجليزية: I love you
+
+<p> 
+💞 الإسبانية: Te amo
+
+<p> 
+💞 الإيطالية: Ti amo
+
+<p> 
+💞 الألمانية: Ich liebe dich
+
+<p> 
+💞 التركية: Seni seviyorum
+
+<p> 
+💞 البرتغالية: Eu te amo
+
+
+<p> 
+💞 الروسية: Я тебя люблю (Ya tebya lyublyu)
+
+
+<p> 
+💞 الصينية (المندرينية): 我爱你 (Wǒ ài nǐ)
+
+
+<p> 
+💞 اليابانية: 愛してる (Aishiteru)
+
+
+<p> 
+💞 الكورية: 사랑해 (Saranghae)
+
+
+<p> 
+💞 اليونانية: Σ’ αγαπώ (S’agapó)
+
+
+<p> 
+💞 الهندية: मैं तुमसे प्यार करता हूँ (Main tumse pyaar karta hoon)
+
+
+<p> 
+💞 الفارسية: دوستت دارم (Dooset daram)
+
+
+<p> 
+💞 السويدية: Jag älskar dig
+
+
+<p> 
+💞 الهولندية: Ik hou van jou
+
+
+<p> 
+💞 الدانماركية: Jeg elsker dig
+
+
+<p> 
+💞 النرويجية: Jeg elsker deg
+
+
+<p> 
+💞 الفنلندية: Rakastan sinua
+
+
+<p> 
+💞 الهنغارية: Szeretlek
+
+
+<p> 
+💞 التشيكية: Miluji tě
+
+
+<p> 
+💞 البولندية: Kocham cię
+
+
+<p> 
+💞 الكرواتية: Volim te
+
+
+<p> 
+💞 الرومانية: Te iubesc
+
+
+<p> 
+💞 البلغارية: Обичам те (Obicham te)
+
+
+<p> 
+💞 الصربية: Волим те (Volim te)
+
+
+<p> 
+💞 السلوفاكية: Ľúbim ťa
+
+
+<p> 
+💞 اللاتينية: Te amo
+
+
+<p> 
+💞 الإندونيسية: Aku cinta kamu
+
+
+<p> 
+💞 الماليزية: Saya cinta padamu
+
+
+<p> 
+💞 الفيتنامية: Anh yêu em / Em yêu anh
+
+
+<p> 
+💞 التايلاندية: ฉันรักคุณ (Chan rak khun)
+
+
+<p> 
+💞 الفلپينية (تاغالوغ): Mahal kita
+
+
+<p> 
+💞 السوائلية (شرق أفريقيا): Nakupenda
+
+
+<p> 
+💞 الزولو (جنوب أفريقيا): Ngiyakuthanda
+
+
+<p> 
+💞 العبرية: אני אוהב אותך (Ani ohev otach)
+
+
+<p> 
+💞 العربية التونسية: نحبك 😍
+
+
+<p> 
+💞 الأمازيغية: Hemlek
+
+
+<p> 
+💞 القبطية: Pa’moï
+
+
+<p> 
+💞 الأرمنية: Ես քեզ սիրում եմ (Yes k’ez sirum em)
+
+
+<p> 
+💞 الجورجية: მე შენ მიყვარხარ (Me shen miq’varxar)
+
+
+<p> 
+💞 العربية المصرية: بحبك
+
+
+<p> 
+💞 العربية المغربية: كنحبك
+
+
+<p> 
+💞 العربية اللبنانية: بحبك
+
+
+<p> 
+💞 العربية السورية: بحبك
+
+
+<p> 
+💞 العربية الخليجية: أحبك / أحبج (للبنت)
+
+
+<p> 
+💞 الأفريقية (Afrikaans): Ek het jou lief
+
+
+<p> 
+💞 الأوكرانية: Я тебе кохаю (Ya tebe kokhayu)
+
+
+<p> 
+💞 الألبانية: Të dua
+
+
+<p> 
+💞 الأيرلندية: Taim i’ ngra leat
+
+
+<p> 
+💞 الاسكتلندية: Tha gaol agam ort
+
+
+<p> 
+💞 الإسبرانتو: Mi amas vin
+
+
+<p> 
+💞 المالطية: Inħobbok
+
+
+<p> 
+💞 اللاتفية: Es tevi mīlu
+
+
+<p> 
+💞 الليتوانية: Aš tave myliu
+
+
+<p> 
+💞 الأيسلندية: Ég elska þig
+
+
+<p> 
+💞 الهاوسا: Ina son ki
+
+
+<p> 
+💞 البنغالية: আমি তোমায় ভালোবাসি (Ami tomay bhalobashi)
+
+
+<p> 
+💞 النيبالية: म तिमीलाई माया गर्छु (Ma timīlā’ī māyā garchu)
+
+</p> </p> </p> </p> </p> </p> </p></p> </p> </p> </p> </p> </p> </p></p> </p> </p> </p> </p> </p> </p></p> </p> </p> </p> </p> </p> </p></p> </p> </p> </p> </p> </p> </p></p> </p> </p> </p> </p> </p> </p>
+
+<br> <br>
+<p>نحبك أكثر ما يمكن الكلمات توصفه، وأكثر ما يمكن الوقت يقيسه. أنت حياتي ودنيتي يا تسنيم 💕</p>
+                        <div class="signature cursive">Avec tout mon amour, Rayen 💍<br>مع كل حبي، ريان 💕</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="modal-overlay">
+        <div class="modal center">
+            <button id="closeLB" class="close">×</button>
+            <img id="lbImg" src="" alt="تكبير" />
+            <p id="lbCaption" class="muted small"></p>
+        </div>
+    </div>
+
+    <!-- Surprise Modal -->
+    <div id="surpriseModal" class="modal-overlay">
+        <div class="modal card center">
+            <h2 class="cursive">'' Nheb noleek hajaa  ♥ ''</h2>
+            <p class="muted">Tu es la plus belle chose qui me soit arrivée… et je t'aimerai pour toujours ❤️</p>
+            <p class="muted">أنت أجمل شيء صار في حياتي... ونحبك للأبد يا تسنيم 💕</p>
+            <div class="heartsRow" aria-hidden="true">💖💕💖💕💖</div>
+            <button id="closeSurprise" class="ghost">Fermer</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
